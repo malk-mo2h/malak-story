@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fbf6f2" />
+<title>حكاية ملك</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="حكاية ملك" />
+<style>
+:root{
+  --cream:#fbf6f2;
+  --cream-2:#f6ece6;
+  --rose:#ad6674;
+  --rose-deep:#8d4e5c;
+  --rose-soft:#e8c3cb;
+  --rose-mist:#f3dfe3;
+  --ink:#3d2c30;
+  --ink-soft:#6f5b60;
+  --ink-faint:#9c878c;
+  --gold:#c99a54;
+  --olive:#8a9a7b;
+  --sky:#8fb3c9;
+  --card:#fffdfb;
+  --r-lg:26px; --r-md:18px; --r-sm:12px;
+  --shadow:0 10px 26px -18px rgba(120,70,80,.55), 0 2px 8px -4px rgba(120,70,80,.18);
+  --shadow-soft:0 6px 18px -14px rgba(120,70,80,.5);
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --font-body:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --bar-h:74px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:
+    radial-gradient(120% 60% at 50% -10%, #fdf1ec 0%, rgba(253,241,236,0) 60%),
+    linear-gradient(180deg,#fbf6f2 0%,#f9f1ec 55%,#f6ebe6 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.65;
+  font-size:16px;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.app{max-width:520px;margin:0 auto;padding:0 18px calc(var(--bar-h) + 30px + env(safe-area-inset-bottom));position:relative}
+.screen{display:none;animation:rise .5s var(--ease) both}
+.screen.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.spacer-top{height:calc(14px + env(safe-area-inset-top))}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--rose);text-transform:uppercase;font-weight:700}
+.h1{font-family:var(--font-display);font-size:29px;line-height:1.35;letter-spacing:-.2px;margin-top:6px}
+.h2{font-family:var(--font-display);font-size:22px;line-height:1.4;margin-top:4px}
+.lead{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px;border:1px solid rgba(173,102,116,.09)}
+.card + .card{margin-top:14px}
+.soft{background:rgba(255,255,255,.62);border-radius:var(--r-md);padding:14px;border:1px solid rgba(173,102,116,.10)}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:52px;padding:14px 20px;border-radius:999px;
+  background:linear-gradient(180deg,#b8717f,#a45d6b);
+  color:#fff8f6;font-weight:700;font-size:16px;
+  box-shadow:0 12px 22px -14px rgba(141,78,92,.9);
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),opacity .2s;
+}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn[disabled]{opacity:.45;box-shadow:none}
+.btn.ghost{background:rgba(255,255,255,.9);color:var(--rose-deep);box-shadow:inset 0 0 0 1.5px rgba(173,102,116,.3)}
+.btn.quiet{background:none;color:var(--ink-soft);box-shadow:none;min-height:44px;font-weight:600;font-size:14px}
+.btn-row{display:flex;gap:10px;margin-top:14px}
+.btn-row .btn{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--rose-mist);color:var(--rose-deep);font-size:12.5px;font-weight:700}
+.section-label{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
+.section-label .t{font-size:14px;font-weight:800;color:var(--ink)}
+.section-label .hint{font-size:12px;color:var(--ink-faint)}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.pick{
+  flex:0 0 auto;scroll-snap-align:center;width:88px;padding:10px 8px 12px;border-radius:var(--r-md);
+  background:rgba(255,255,255,.72);border:1.5px solid rgba(173,102,116,.14);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:transform .2s var(--ease),border-color .2s,background .2s;
+}
+.pick svg{display:block;width:52px;height:52px}
+.pick .nm{font-size:12px;font-weight:700;color:var(--ink-soft);text-align:center;line-height:1.3}
+.pick[aria-pressed="true"]{border-color:var(--rose);background:#fff;box-shadow:0 8px 18px -14px rgba(141,78,92,.8)}
+.pick[aria-pressed="true"] .nm{color:var(--rose-deep)}
+.pick:active{transform:scale(.97)}
+.sw{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 4px 10px -8px rgba(0,0,0,.5)}
+.stage{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  background:
+    radial-gradient(80% 60% at 50% 12%, #fffdfb 0%, rgba(255,253,251,0) 70%),
+    linear-gradient(180deg,#f7e6e6 0%,#f4dcdc 60%,#efd3d5 100%);
+  box-shadow:var(--shadow);border:1px solid rgba(173,102,116,.10);
+  padding:14px 14px 0;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+}
+.stage svg{width:100%;max-width:250px;height:auto;display:block}
+.stage .say{
+  position:absolute;top:12px;inset-inline-start:12px;inset-inline-end:12px;
+  background:rgba(255,253,251,.94);border-radius:16px;padding:9px 13px;font-size:13px;
+  color:var(--ink-soft);box-shadow:var(--shadow-soft);text-align:center;font-weight:600;
+}
+.stage .spark{position:absolute;border-radius:50%;background:#fff;opacity:.75;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.9;transform:scale(1.1)}}
+.lookcard{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--cream-2);color:var(--ink-soft);font-weight:600}
+.tag b{color:var(--rose-deep)}
+.pot{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 0 2px}
+.steam{position:absolute;top:-2px;display:flex;gap:14px;justify-content:center}
+.steam i{display:block;width:9px;height:26px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.95));animation:st 2.2s ease-in-out infinite}
+.steam i:nth-child(2){animation-delay:.4s}
+.steam i:nth-child(3){animation-delay:.8s}
+@keyframes st{0%{opacity:0;transform:translateY(6px) scaleY(.6)}40%{opacity:.9}100%{opacity:0;transform:translateY(-16px) scaleY(1.2)}}
+.plate-wrap{display:flex;justify-content:center;padding:6px 0}
+.plate-wrap svg{width:200px;height:200px}
+.dish-name{font-family:var(--font-display);font-size:21px;text-align:center;margin-top:2px}
+.react{
+  margin-top:12px;background:linear-gradient(180deg,#fff8f5,#fdf0ee);border:1px dashed rgba(173,102,116,.35);
+  border-radius:var(--r-md);padding:13px 15px;font-size:14.5px;color:var(--ink-soft);text-align:center;
+}
+.react b{color:var(--rose-deep)}
+.counter{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.counter .money{font-family:var(--font-display);font-size:30px;color:var(--rose-deep)}
+.counter .lbl{font-size:12px;color:var(--ink-faint)}
+.cust{display:flex;gap:12px;align-items:flex-start;animation:rise .45s var(--ease) both}
+.cust .av{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--rose-mist);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cust .av svg{width:40px;height:40px}
+.bubble{background:var(--cream-2);border-radius:14px 14px 4px 14px;padding:9px 13px;font-size:14px;color:var(--ink);flex:1}
+.bubble .who{display:block;font-size:11.5px;color:var(--ink-faint);font-weight:700;margin-bottom:2px}
+.slider-row{margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--rose-soft),var(--rose-mist))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--rose);margin-top:-9px;box-shadow:0 4px 10px -6px rgba(141,78,92,.9)}
+input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:var(--rose-soft)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--rose)}
+.price-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-faint);margin-top:-2px}
+.name-input{
+  width:100%;min-height:52px;border-radius:16px;border:1.5px solid rgba(173,102,116,.25);
+  background:rgba(255,255,255,.9);padding:12px 16px;text-align:center;font-weight:700;font-size:17px;
+}
+.name-input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(173,102,116,.12)}
+.biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.biz{
+  padding:14px 10px;border-radius:var(--r-md);background:rgba(255,255,255,.72);
+  border:1.5px solid rgba(173,102,116,.14);display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:transform .2s var(--ease),border-color .2s,background .2s;
+}
+.biz svg{width:56px;height:56px}
+.biz .nm{font-size:13px;font-weight:700;color:var(--ink-soft);text-align:center;line-height:1.3}
+.biz[aria-pressed="true"]{border-color:var(--rose);background:#fff;box-shadow:0 10px 20px -16px rgba(141,78,92,.9)}
+.biz[aria-pressed="true"] .nm{color:var(--rose-deep)}
+.biz:active{transform:scale(.98)}
+.store-ico{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--rose-mist);display:flex;align-items:center;justify-content:center}
+.store-ico svg{width:42px;height:42px}
+.shop-scene{margin-top:16px;padding-top:6px;border-top:1px dashed rgba(173,102,116,.18)}
+.shop-scene svg{width:100%;height:auto;display:block;max-width:260px;margin:0 auto}
+.shop-scene .cap{font-size:12px;color:var(--ink-faint);text-align:center;margin-top:2px}
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(251,246,242,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid rgba(173,102,116,.14);
+}
+.bar .inner{max-width:520px;margin:0 auto;display:flex;gap:6px;align-items:center}
+.chip{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;
+  color:var(--ink-faint);font-size:11px;font-weight:700;transition:background .2s,color .2s;
+}
+.chip .num{font-size:12px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(173,102,116,.10);font-weight:800}
+.chip.cur{background:rgba(173,102,116,.10);color:var(--rose-deep)}
+.chip.cur .num{background:var(--rose);color:#fff}
+.chip.done .num{background:rgba(173,102,116,.22);color:var(--rose-deep)}
+.chip[disabled]{opacity:.5}
+.home-dot{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1.5px rgba(173,102,116,.22);display:flex;align-items:center;justify-content:center}
+.home-dot svg{width:19px;height:19px}
+.modal{
+  position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;
+  background:rgba(61,44,48,.32);backdrop-filter:blur(3px);
+}
+.modal.on{display:flex}
+.modal .sheet{background:var(--card);border-radius:22px;padding:22px;max-width:340px;width:100%;box-shadow:0 24px 50px -30px rgba(0,0,0,.6);text-align:center}
+.modal .sheet p{color:var(--ink-soft);font-size:14.5px;margin-top:6px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;width:8px;height:12px;border-radius:3px;opacity:.9;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-20vh) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+.sum-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(173,102,116,.18)}
+.sum-row:last-child{border-bottom:0}
+.sum-row .k{font-size:12.5px;color:var(--ink-faint);font-weight:700;flex:0 0 76px}
+.sum-row .v{font-size:14.5px;color:var(--ink);font-weight:600;flex:1}
+.sum-row .v small{color:var(--ink-soft);font-weight:500}
+.avatar-mini{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--rose-mist);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.avatar-mini svg{width:50px;height:50px}
+.fade-in{animation:rise .5s var(--ease) both}
+.hidden{display:none !important}
+.note{font-size:12.5px;color:var(--ink-faint);text-align:center;margin-top:10px;line-height:1.6}
+.steps{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.steps i{width:6px;height:6px;border-radius:50%;background:rgba(173,102,116,.25)}
+.steps i.on{background:var(--rose);width:18px;border-radius:999px;transition:all .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s !important;transition-duration:.001s !important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== HOME ===== -->
+  <section class="screen on" id="s-home">
+    <div class="spacer-top"></div>
+    <div style="text-align:center;padding:6px 0 4px">
+      <div class="eyebrow">حكاية صغيرة</div>
+      <h1 class="h1">يومك يا <span id="homeName">ملك</span> 🤍</h1>
+      <p class="lead" style="max-width:300px;margin:8px auto 0">تلات فصول ورا بعض: تلبيس، طبخ، وبعدها تفتحي مشروعك الصغير. خدي وقتك، مفيش حاجة مستعجلة.</p>
+    </div>
+    <div class="stage" style="margin-top:16px;min-height:300px">
+      <div class="say" id="homeSay">ابدأي باللبس، وبعدها نروح المطبخ.</div>
+      <div id="homeAvatar"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <label class="section-label" for="nameInput" style="margin:0 0 8px">
+        <span class="t">اسمك في الحكاية</span>
+        <span class="hint">تقدري تغيريه</span>
+      </label>
+      <input id="nameInput" class="name-input" value="ملك" maxlength="14" autocomplete="off" />
+      <button class="btn" id="btnStart" style="margin-top:14px">يلا نبدأ</button>
+      <button class="btn quiet hidden" id="btnResume">نكمل من الفصل اللي وقفناه</button>
+      <p class="note" id="homeNote">كل حاجة بتتحفظ لوحدها، تقفلي وتيجي تاني في أي وقت.</p>
+    </div>
+  </section>
+
+  <!-- ===== DRESS ===== -->
+  <section class="screen" id="s-dress">
+    <div class="spacer-top"></div>
+    <div class="eyebrow">الفصل الأول</div>
+    <h1 class="h1">تلبيس</h1>
+    <p class="lead">المراية مستنياكي. جربي لحد ما تحسي إن ده إنتِ.</p>
+    <div class="stage" style="margin-top:14px">
+      <div class="say" id="dressSay">إيه رأيك في اللون ده؟</div>
+      <div id="dressAvatar"></div>
+    </div>
+    <div class="lookcard" id="lookTags"></div>
+    <div id="wardrobe"></div>
+    <button class="btn" id="btnDressDone" style="margin-top:16px">خلصت اللبس</button>
+  </section>
+
+  <!-- ===== COOK ===== -->
+  <section class="screen" id="s-cook">
+    <div class="spacer-top"></div>
+    <div class="eyebrow">الفصل التاني</div>
+    <h1 class="h1">طبخ</h1>
+    <p class="lead" id="cookLead">اختاري تلات مكونات من اللي في البيت، وأنا أطبخ.</p>
+    <div class="card" style="margin-top:14px" id="cookPickCard">
+      <div class="section-label" style="margin:0 0 4px">
+        <span class="t">المكونات</span>
+        <span class="hint" id="ingCount">اختاري 3</span>
+      </div>
+      <div class="rail" id="ingRail"></div>
+      <div class="section-label" style="margin:8px 2px 8px">
+        <span class="t">هنعملها إزاي؟</span>
+      </div>
+      <div class="rail" id="methodRail"></div>
+      <button class="btn" id="btnCook" style="margin-top:14px" disabled>اطبخي</button>
+      <p class="note" id="cookNote">مفيش حاجة بتحترق هنا، كله بيطلع حلو.</p>
+    </div>
+    <div class="card hidden" id="cookResultCard">
+      <div class="pot" id="potWrap"><div class="steam"><i></i><i></i><i></i></div></div>
+      <div id="dishArea"></div>
+      <div class="react" id="dishReact"></div>
+      <div class="btn-row">
+        <button class="btn ghost" id="btnCookAgain">نجرب تاني</button>
+        <button class="btn" id="btnCookDone">نفتح المشروع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHOP ===== -->
+  <section class="screen" id="s-shop">
+    <div class="spacer-top"></div>
+    <div class="eyebrow">الفصل التالت</div>
+    <h1 class="h1">فتح مشروع</h1>
+    <p class="lead" id="shopLead">عندك فكرة صغيرة، ومكان صغير، وقلب كبير. نبدأ بإيه؟</p>
+    <div class="card" style="margin-top:14px" id="shopSetup">
+      <div class="section-label" style="margin:0 0 8px"><span class="t">المشروع</span><span class="hint">اختاري واحد</span></div>
+      <div class="biz-grid" id="bizGrid"></div>
+      <div class="section-label" style="margin:16px 2px 8px"><span class="t">اسم المشروع</span></div>
+      <input id="shopName" class="name-input" maxlength="18" autocomplete="off" />
+      <div class="section-label" style="margin:16px 2px 4px">
+        <span class="t">السعر</span>
+        <span class="hint" id="priceHint">سعر لطيف</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" id="priceRange" min="10" max="150" step="5" value="40" />
+        <div class="price-scale"><span>10 جنيه</span><span id="priceVal">40 جنيه</span><span>150 جنيه</span></div>
+      </div>
+      <button class="btn" id="btnOpenShop" style="margin-top:16px">افتحي المشروع</button>
+    </div>
+    <div class="card hidden" id="shopDay">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="store-ico" id="shopIco"></div>
+        <div style="flex:1">
+          <div class="eyebrow" id="shopDayEyebrow">أول يوم</div>
+          <h2 class="h2" id="shopDayName">—</h2>
+        </div>
+        <div class="pill" id="shopDayPrice">—</div>
+      </div>
+      <div class="counter">
+        <div>
+          <div class="money" id="till">0</div>
+          <div class="lbl">جنيه في الدرج لحد دلوقتي</div>
+        </div>
+      </div>
+      <div class="note" id="custCountLbl" style="margin-top:2px">—</div>
+      <div class="steps" id="custDots"></div>
+      <div id="custArea" style="margin-top:14px"></div>
+      <div id="custActions"></div>
+      <div class="shop-scene"><div id="shopScene"></div><div class="cap">هنعدّ الدرج آخر اليوم</div></div>
+    </div>
+  </section>
+
+  <!-- ===== END ===== -->
+  <section class="screen" id="s-end">
+    <div class="spacer-top"></div>
+    <div style="text-align:center;padding:4px 0 0">
+      <div class="eyebrow">آخر اليوم</div>
+      <h1 class="h1" id="endTitle">يوم جميل يا ملك</h1>
+      <p class="lead" id="endLead">خلص التلات فصول. شوفي يومك كله في حتة واحدة.</p>
+    </div>
+    <div class="card" style="margin-top:16px" id="endCard"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="react" id="endLine" style="margin-top:0"></div>
+      <button class="btn" id="btnPlayAgain" style="margin-top:14px">نلعب تاني من الأول</button>
+      <button class="btn quiet" id="btnHome">أرجع للرئيسية</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="bar" id="bar">
+  <div class="inner">
+    <button class="chip" data-go="dress"><span class="num">١</span><span>تلبيس</span></button>
+    <button class="chip" data-go="cook"><span class="num">٢</span><span>طبخ</span></button>
+    <button class="chip" data-go="shop"><span class="num">٣</span><span>مشروع</span></button>
+    <button class="home-dot" id="btnBarHome" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="#ad6674" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg></button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h2 class="h2" id="modalTitle">نبدأ من الأول؟</h2>
+    <p id="modalText">هيتمسح كل اللي عملتيه النهاردة وترجعي من الفصل الأول.</p>
+    <div class="btn-row">
+      <button class="btn ghost" id="modalNo">لا، خليها</button>
+      <button class="btn" id="modalYes">أيوه</button>
+    </div>
+  </div>
+</div>
+<div class="confetti" id="confetti"></div>
+<script>
+(function(){
+'use strict';
+var KEY='malakStory.v1';
+var DEFAULT={name:'ملك',chapter:1,look:{outfit:'dress',color:'rose',hair:'long',head:'none',ear:'none',bag:'none'},dish:null,shop:{biz:'cafe',name:'',price:40},served:0,till:0,dayDone:false,tips:0};
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(!raw) return clone(DEFAULT);
+    var s=JSON.parse(raw);
+    var out=clone(DEFAULT);
+    if(s&&typeof s==='object'){
+      if(typeof s.name==='string'&&s.name.trim()) out.name=s.name.trim().slice(0,14);
+      if([1,2,3,4].indexOf(s.chapter)>-1) out.chapter=s.chapter;
+      if(s.look) for(var k in out.look){ if(typeof s.look[k]==='string') out.look[k]=s.look[k]; }
+      if(s.dish&&typeof s.dish==='object') out.dish=s.dish;
+      if(s.shop){ if(typeof s.shop.biz==='string') out.shop.biz=s.shop.biz; if(typeof s.shop.name==='string') out.shop.name=s.shop.name.slice(0,18); if(typeof s.shop.price==='number') out.shop.price=s.shop.price; }
+      if(typeof s.served==='number') out.served=s.served;
+      if(typeof s.till==='number') out.till=s.till;
+      if(typeof s.tips==='number') out.tips=s.tips;
+      if(s.dayDone===true) out.dayDone=true;
+    }
+    return out;
+  }catch(e){ return clone(DEFAULT); }
+}
+var S=load();
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function $(id){return document.getElementById(id);}
+function el(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html!=null)d.innerHTML=html;return d;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var COLORS={
+  rose:{n:'وردي',c:'#c07d89',d:'#a4636f'},
+  cream:{n:'كريمي',c:'#f0dcc9',d:'#d8bfa6'},
+  olive:{n:'زيتي',c:'#95a37f',d:'#7c8a68'},
+  sky:{n:'سماوي',c:'#93b8cd',d:'#7699ad'},
+  mustard:{n:'خردلي',c:'#dcb05a',d:'#c2943f'},
+  lilac:{n:'موف',c:'#b9a6cd',d:'#9c88b1'},
+  terracotta:{n:'طيني',c:'#cb8467',d:'#b06c50'}
+};
+var OUTFITS={
+  dress:{n:'فستان'},
+  kaftan:{n:'قفطان'},
+  jumpsuit:{n:'أفرول'},
+  comfy:{n:'طقم بيت'}
+};
+var HAIRS={long:{n:'منسدل'},curly:{n:'كيرلي'},bun:{n:'كعكة'},braid:{n:'ضفيرة'},bob:{n:'قصير'}};
+var HEADS={none:{n:'بدون'},band:{n:'طوق'},flower:{n:'وردة'},scarf:{n:'إيشارب'}};
+var EARS={none:{n:'بدون'},hoops:{n:'حلق'}};
+var BAGS={none:{n:'بدون'},bag:{n:'شنطة'}};
+var SKIN='#ecc5a6', SKIN_D='#dcae8c', HAIR_C='#3b2b28';
+
+function hairBack(h){
+  if(h==='long') return '<path d="M62 74c0-26 16-44 38-44s38 18 38 44v78c0 10-8 16-16 16H78c-8 0-16-6-16-16z" fill="'+HAIR_C+'"/>';
+  if(h==='curly') return '<g fill="'+HAIR_C+'"><circle cx="66" cy="76" r="18"/><circle cx="80" cy="54" r="18"/><circle cx="100" cy="44" r="19"/><circle cx="120" cy="54" r="18"/><circle cx="134" cy="76" r="18"/><circle cx="68" cy="98" r="15"/><circle cx="132" cy="98" r="15"/><circle cx="64" cy="118" r="13"/><circle cx="136" cy="118" r="13"/></g>';
+  if(h==='bun') return '<g><circle cx="100" cy="30" r="19" fill="'+HAIR_C+'"/><path d="M63 78c0-27 16-45 37-45s37 18 37 45v26c0 8-7 13-14 13H77c-7 0-14-5-14-13z" fill="'+HAIR_C+'"/></g>';
+  if(h==='braid') return '<g><path d="M64 78c0-27 15-45 36-45s36 18 36 45v22c0 8-7 12-13 12H77c-6 0-13-4-13-12z" fill="'+HAIR_C+'"/><g fill="'+HAIR_C+'"><ellipse cx="136" cy="104" rx="9" ry="8"/><ellipse cx="138" cy="122" rx="8" ry="8"/><ellipse cx="136" cy="140" rx="7" ry="7"/><ellipse cx="133" cy="156" rx="6" ry="6"/></g><circle cx="131" cy="166" r="4" fill="#c07d89"/></g>';
+  return '<path d="M64 76c0-26 16-43 36-43s36 17 36 43v22c0 8-7 12-14 12H78c-7 0-14-4-14-12z" fill="'+HAIR_C+'"/>';
+}
+function hairFront(h){
+  if(h==='long') return '<path d="M64 76c0-26 16-42 36-42s36 16 36 42c0 4-2 6-5 5-8-12-18-16-31-16s-23 4-31 16c-3 1-5-1-5-5z" fill="#443330"/>';
+  if(h==='curly') return '<path d="M70 62c6-14 17-22 30-22s24 8 30 22c-6-3-12-5-19-5-6 0-11 2-16 5-6-3-12-4-18-3z" fill="#443330"/>';
+  if(h==='bun') return '<path d="M68 64c7-13 18-20 32-20s25 7 32 20c-9-4-20-6-32-6s-23 2-32 6z" fill="#443330"/>';
+  if(h==='braid') return '<path d="M68 66c7-13 18-20 32-20s25 7 32 20c-9-4-20-6-32-6s-23 2-32 6z" fill="#443330"/>';
+  return '<path d="M68 62c8-13 19-20 32-20s24 7 32 20c-10-5-21-7-32-7s-22 2-32 7z" fill="#443330"/>';
+}
+function outfitShape(o,c){
+  var fill=c.c, dark=c.d;
+  if(o==='dress') return '<path d="M100 104c-15 0-27 5-29 13l-16 78c0 6 20 11 45 11s45-5 45-11l-16-78c-2-8-14-13-29-13z" fill="'+fill+'"/><path d="M100 104c-15 0-27 5-29 13l-16 78c0 6 20 11 45 11V104z" fill="'+dark+'" opacity=".10"/><path d="M78 116c6-4 14-6 22-6s16 2 22 6" stroke="'+dark+'" stroke-width="2" fill="none" opacity=".45"/>';
+  if(o==='kaftan') return '<path d="M100 104c-16 0-29 5-31 13l-8 84c0 6 18 10 39 10s39-4 39-10l-8-84c-2-8-15-13-31-13z" fill="'+fill+'"/><path d="M100 104c-16 0-29 5-31 13l-8 84c0 6 18 10 39 10V104z" fill="'+dark+'" opacity=".09"/><g stroke="'+dark+'" stroke-width="1.6" opacity=".5"><path d="M100 118v88"/><path d="M86 126l-6 74"/><path d="M114 126l6 74"/></g>';
+  if(o==='jumpsuit') return '<path d="M73 116 L69 150 Q68 164 71 173 L71 200 Q71 206 80 206 Q90 206 90 200 L90 176 L110 176 L110 200 Q110 206 120 206 Q129 206 129 200 L129 173 Q132 164 131 150 L127 116 Q127 108 100 108 Q73 108 73 116 Z" fill="'+fill+'"/><path d="M100 108 Q73 108 73 116 L69 150 Q68 164 71 173 L71 200 Q71 206 80 206 Q90 206 90 200 L90 176 L100 176 Z" fill="'+dark+'" opacity=".09"/><path d="M100 116v60" stroke="'+dark+'" stroke-width="2.2" opacity=".45"/><path d="M86 112c4 8 4 16 0 22M114 112c-4 8-4 16 0 22" stroke="'+dark+'" stroke-width="1.8" fill="none" opacity=".5"/>';
+  return '<path d="M74 146H126V176L130 202Q131 208 121 208Q112 208 111 202L108 180H92L89 202Q88 208 79 208Q69 208 70 202L74 176Z" fill="'+fill+'" stroke="rgba(120,80,85,.14)" stroke-width="1.5"/>'+
+    '<path d="M100 104c-14 0-25 5-27 12l-3 22c-1 6 4 11 10 11h40c6 0 11-5 10-11l-3-22c-2-7-13-12-27-12z" fill="'+fill+'" stroke="rgba(120,80,85,.14)" stroke-width="1.5"/>'+
+    '<path d="M74 146H126V155H74Z" fill="'+dark+'" opacity=".10"/>'+
+    '<path d="M87 120c8 4 18 4 26 0" stroke="'+dark+'" stroke-width="1.8" fill="none" opacity=".5"/>';
+}
+function sleeves(o,c){
+  var fill=c.c;
+  if(o==='kaftan') return '<path d="M72 112c-8 3-13 9-14 17l-6 52c0 5 4 8 8 8s8-3 8-7l6-46z" fill="'+fill+'"/><path d="M128 112c8 3 13 9 14 17l6 52c0 5-4 8-8 8s-8-3-8-7l-6-46z" fill="'+fill+'"/>';
+  return '<path d="M74 112c-7 3-11 8-12 15l-5 22c-1 4 2 7 6 8s7-2 8-6l4-20z" fill="'+fill+'"/><path d="M126 112c7 3 11 8 12 15l5 22c1 4-2 7-6 8s-7-2-8-6l-4-20z" fill="'+fill+'"/>';
+}
+function arms(o){
+  if(o==='kaftan') return '<g fill="'+SKIN+'"><ellipse cx="55" cy="182" rx="7" ry="8"/><ellipse cx="145" cy="182" rx="7" ry="8"/></g>';
+  return '<g stroke="'+SKIN+'" stroke-width="11" stroke-linecap="round" fill="none"><path d="M77 116c-8 18-14 34-17 48"/><path d="M123 116c8 18 14 34 17 48"/></g>'+
+    '<g fill="'+SKIN+'"><circle cx="59" cy="170" r="6.6"/><circle cx="141" cy="170" r="6.6"/></g>';
+}
+function avatarSVG(look,opts){
+  opts=opts||{};
+  var c=COLORS[look.color]||COLORS.rose;
+  var L=look;
+  var vb=opts.crop||'0 0 200 236';
+  var s='<svg viewBox="'+vb+'" role="img" aria-label="شخصية '+esc(S.name)+'">';
+  s+='<ellipse cx="100" cy="222" rx="52" ry="8" fill="#c9a3a9" opacity=".28"/>';
+  if(L.head!=='scarf') s+=hairBack(L.hair);
+  s+=sleeves(L.outfit,c);
+  s+=outfitShape(L.outfit,c);
+  s+='<rect x="93" y="96" width="14" height="14" rx="6" fill="'+SKIN_D+'"/>';
+  s+=arms(L.outfit);
+  s+='<circle cx="100" cy="74" r="34" fill="'+SKIN+'"/>';
+  if(L.head!=='scarf') s+='<circle cx="66" cy="80" r="7" fill="'+SKIN+'"/><circle cx="134" cy="80" r="7" fill="'+SKIN+'"/>';
+  if(L.head!=='scarf') s+=hairFront(L.hair);
+  if(L.head==='scarf'){
+    s+='<ellipse cx="100" cy="72" rx="46" ry="45" fill="#e8c3cb"/>';
+    s+='<path d="M56 78c-3 22 0 42 8 55 4 7 11 10 18 7l-7-18c-6-13-8-28-8-44z" fill="#e0b6bf"/>';
+    s+='<path d="M144 78c3 22 0 42-8 55-4 7-11 10-18 7l7-18c6-13 8-28 8-44z" fill="#e0b6bf"/>';
+    s+='<path d="M66 106c9 11 21 17 34 17s25-6 34-17c5 9 3 20-6 24-9 4-18 6-28 6s-19-2-28-6c-9-4-11-15-6-24z" fill="#e0b6bf"/>';
+    s+='<ellipse cx="100" cy="82" rx="26" ry="25" fill="'+SKIN+'"/>';
+  }
+  s+='<g fill="#3d2c30"><ellipse cx="88" cy="76" rx="3.1" ry="3.8"/><ellipse cx="112" cy="76" rx="3.1" ry="3.8"/></g>';
+  s+='<g fill="#fff"><circle cx="89.4" cy="74.6" r="1.1"/><circle cx="113.4" cy="74.6" r="1.1"/></g>';
+  s+='<g fill="#e79aa4" opacity=".55"><ellipse cx="79" cy="86" rx="6" ry="3.6"/><ellipse cx="121" cy="86" rx="6" ry="3.6"/></g>';
+  s+='<path d="M94 88c3 4 9 4 12 0" stroke="#b4707c" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  if(L.head==='band') s+='<path d="M68 62c8-14 19-21 32-21s24 7 32 21" stroke="#c99a54" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if(L.head==='flower') s+='<g transform="translate(136,60)"><g fill="#f2b8c0"><circle cx="0" cy="-7" r="5"/><circle cx="7" cy="0" r="5"/><circle cx="0" cy="7" r="5"/><circle cx="-7" cy="0" r="5"/></g><circle r="3.4" fill="#e0a34d"/></g>';
+  if(L.ear==='hoops') s+='<g fill="none" stroke="#c99a54" stroke-width="2.4"><circle cx="66" cy="90" r="5"/><circle cx="134" cy="90" r="5"/></g>';
+  if(L.bag==='bag') s+='<g><rect x="128" y="164" width="27" height="23" rx="7" fill="#c99a54"/><rect x="128" y="171" width="27" height="2.6" fill="#a87f43" opacity=".55"/><path d="M134 164c0-5 3-8 7-8s7 3 7 8" stroke="#a87f43" stroke-width="2.2" fill="none"/></g>';
+  s+='</svg>';
+  return s;
+}
+
+/* ---------- screens ---------- */
+var SCREENS={home:'s-home',dress:'s-dress',cook:'s-cook',shop:'s-shop',end:'s-end'};
+var curScreen='home';
+function show(name){
+  curScreen=name;
+  for(var k in SCREENS){ var n=$(SCREENS[k]); if(n) n.classList.toggle('on',k===name); }
+  window.scrollTo(0,0);
+  paintBar();
+}
+function paintBar(){
+  var order=['dress','cook','shop'];
+  var unlocked={dress:true,cook:S.chapter>=2,shop:S.chapter>=3};
+  var chips=document.querySelectorAll('.chip');
+  for(var i=0;i<chips.length;i++){
+    var b=chips[i], go=b.getAttribute('data-go');
+    b.classList.toggle('cur',curScreen===go);
+    b.classList.toggle('done',S.chapter>order.indexOf(go)+1);
+    b.disabled=!unlocked[go];
+    b.setAttribute('aria-disabled',String(!unlocked[go]));
+  }
+}
+
+/* ---------- mirror lines ---------- */
+var COLOR_LINES={
+  rose:'الوردي ده لونك بجد، وشك نور.',
+  cream:'الكريمي هادي وجميل، شبه الصبح.',
+  olive:'الزيتي فيه راحة غريبة كده، عجبني.',
+  sky:'السماوي بيدي وشك هوى نضيف.',
+  mustard:'الخردلي جسور شوية وأنا بحبه عليك.',
+  lilac:'الموف ده حكاية، فيه دلع ورقة.',
+  terracotta:'الطيني دافي، شبه حكاية قديمة حلوة.'
+};
+var HAIR_LINES={
+  long:'شعرك المنسدل ده حلو أوي.',
+  curly:'الكيرلي ده مليان حياة.',
+  bun:'الكعكة دي عملية وشيك في نفس الوقت.',
+  braid:'الضفيرة دي حكاية لوحدها.',
+  bob:'القصير ده شكله جسور وخفيف.'
+};
+var OUTFIT_LINES={
+  dress:'الفستان ده بيمشي معاكي حلو.',
+  kaftan:'القفطان فيه وقار وراحة.',
+  jumpsuit:'الأفرول ده عملي وشيك.',
+  comfy:'طقم البيت ده مريح وشكله لطيف.'
+};
+var HEAD_LINES={
+  none:'من غير حاجة على راسك كده كمان حلو.',
+  band:'الطوق ده لمسة صغيرة بتفرق.',
+  flower:'الوردة دي كأنها بتضحك.',
+  scarf:'الإيشارب ده لون على وشك حلو.'
+};
+function hashStr(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return Math.abs(h); }
+function mirrorLine(){
+  var L=S.look;
+  var pool=[COLOR_LINES[L.color]||'حلو عليكي أوي.',OUTFIT_LINES[L.outfit]||'',HAIR_LINES[L.hair]||'',HEAD_LINES[L.head]||''];
+  pool=pool.filter(Boolean);
+  var pick=pool[hashStr(L.color+L.outfit+L.hair+L.head+L.ear+L.bag)%pool.length];
+  return pick;
+}
+
+/* ---------- dress ---------- */
+function pickTile(kind,key,label,inner,selected,onPick){
+  var b=el('button','pick');
+  b.type='button';
+  b.setAttribute('aria-pressed',selected?'true':'false');
+  b.innerHTML=inner+'<span class="nm">'+esc(label)+'</span>';
+  b.addEventListener('click',onPick);
+  return b;
+}
+function outfitIcon(k){
+  var c=COLORS[S.look.color]||COLORS.rose;
+  var fill=(S.look.outfit===k)?c.c:'#e6d5d8';
+  if(k==='dress') return '<svg viewBox="0 0 48 48"><path d="M24 6l6 4-3 6h-6l-3-6z" fill="'+fill+'"/><path d="M24 14c-5 0-9 2-10 5l-6 23c0 2 7 3 16 3s16-1 16-3l-6-23c-1-3-5-5-10-5z" fill="'+fill+'"/></svg>';
+  if(k==='kaftan') return '<svg viewBox="0 0 48 48"><path d="M24 8l9 3-4 6-5-2-5 2-4-6z" fill="'+fill+'"/><path d="M24 15c-6 0-11 2-12 5l-3 22c0 2 7 3 15 3s15-1 15-3l-3-22c-1-3-6-5-12-5z" fill="'+fill+'"/><g stroke="#fff" stroke-opacity=".45" stroke-width="1.2"><path d="M24 17v27"/><path d="M18 19l-2 23"/><path d="M30 19l2 23"/></g></svg>';
+  if(k==='jumpsuit') return '<svg viewBox="0 0 48 48"><path d="M18 8h12l1 8H17z" fill="'+fill+'"/><path d="M24 14c-6 0-10 2-11 5l-2 12 3 15h20l3-15-2-12c-1-3-5-5-11-5z" fill="'+fill+'"/><path d="M24 20v26" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/></svg>';
+  return '<svg viewBox="0 0 48 48"><path d="M24 8l8 3-3 5-5-2-5 2-3-5z" fill="'+fill+'"/><path d="M24 14c-6 0-10 2-11 5l-2 9 4 4 2-3 1 14h12l1-14 2 3 4-4-2-9c-1-3-5-5-11-5z" fill="'+fill+'"/></svg>';
+}
+function swatchIcon(c){
+  return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="'+c.c+'"/><circle cx="24" cy="24" r="17" fill="none" stroke="rgba(0,0,0,.06)"/></svg>';
+}
+function hairIcon(k){
+  var on=S.look.hair===k;
+  var f=on?'#a4636f':'#d9c6c9';
+  if(k==='long') return '<svg viewBox="0 0 48 48"><path d="M12 24c0-8 5-14 12-14s12 6 12 14v12c0 3-2 5-4 5H16c-2 0-4-2-4-5z" fill="'+f+'"/><circle cx="24" cy="24" r="8" fill="#f6e8e6"/></svg>';
+  if(k==='curly') return '<svg viewBox="0 0 48 48"><g fill="'+f+'"><circle cx="16" cy="22" r="7"/><circle cx="24" cy="15" r="7"/><circle cx="32" cy="22" r="7"/><circle cx="17" cy="33" r="6"/><circle cx="31" cy="33" r="6"/></g><circle cx="24" cy="25" r="7" fill="#f6e8e6"/></svg>';
+  if(k==='bun') return '<svg viewBox="0 0 48 48"><circle cx="24" cy="10" r="6" fill="'+f+'"/><path d="M14 25c0-7 4-11 10-11s10 4 10 11v7c0 3-2 4-4 4H18c-2 0-4-1-4-4z" fill="'+f+'"/><circle cx="24" cy="26" r="7" fill="#f6e8e6"/></svg>';
+  if(k==='braid') return '<svg viewBox="0 0 48 48"><path d="M14 25c0-7 4-11 10-11s10 4 10 11v5H14z" fill="'+f+'"/><g fill="'+f+'"><ellipse cx="33" cy="30" rx="4" ry="3.6"/><ellipse cx="34" cy="37" rx="3.4" ry="3.2"/></g><circle cx="24" cy="26" r="7" fill="#f6e8e6"/></svg>';
+  return '<svg viewBox="0 0 48 48"><path d="M14 24c0-7 4-11 10-11s10 4 10 11v4H14z" fill="'+f+'"/><circle cx="24" cy="25" r="7" fill="#f6e8e6"/></svg>';
+}
+function headIcon(k){
+  var on=S.look.head===k, f=on?'#a4636f':'#d9c6c9';
+  if(k==='none') return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="'+f+'" stroke-width="1.6" stroke-dasharray="3 4"/><path d="M16 16l16 16" stroke="'+f+'" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  if(k==='band') return '<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="12" fill="#f6e8e6"/><path d="M13 22c3-6 6-9 11-9s8 3 11 9" stroke="'+(on?'#c99a54':'#d9c6c9')+'" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+  if(k==='flower') return '<svg viewBox="0 0 48 48"><circle cx="21" cy="28" r="11" fill="#f6e8e6"/><g transform="translate(33,16)" fill="'+(on?'#e8a7b3':'#e2cfd3')+'"><circle cx="0" cy="-5" r="3.6"/><circle cx="5" cy="0" r="3.6"/><circle cx="0" cy="5" r="3.6"/><circle cx="-5" cy="0" r="3.6"/></g><circle cx="33" cy="16" r="2.4" fill="#e0a34d"/></svg>';
+  return '<svg viewBox="0 0 48 48"><path d="M24 8c-9 0-15 6-15 15 0 3 1 6 3 8l4-2 2-8c2-4 3-5 6-5s4 1 6 5l2 8 4 2c2-2 3-5 3-8 0-9-6-15-15-15z" fill="'+(on?'#e8c3cb':'#e2cfd3')+'"/><path d="M11 22c-2 5-2 10 0 13 1 3 3 4 5 3l1-4-2-12z" fill="'+(on?'#e0b6bf':'#dbc7cb')+'"/><path d="M37 22c2 5 2 10 0 13-1 3-3 4-5 3l-1-4 2-12z" fill="'+(on?'#e0b6bf':'#dbc7cb')+'"/></svg>';
+}
+function accIcon(k){
+  var on=(k==='hoops'&&S.look.ear==='hoops')||(k==='bag'&&S.look.bag==='bag')||(k==='both'&&S.look.ear==='hoops'&&S.look.bag==='bag');
+  var f=on?'#c99a54':'#d9c6c9';
+  if(k==='none') return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="#d9c6c9" stroke-width="1.6" stroke-dasharray="3 4"/><path d="M16 16l16 16" stroke="#d9c6c9" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  if(k==='hoops') return '<svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="7" fill="none" stroke="'+f+'" stroke-width="2.6"/><circle cx="32" cy="24" r="7" fill="none" stroke="'+f+'" stroke-width="2.6"/></svg>';
+  if(k==='bag') return '<svg viewBox="0 0 48 48"><path d="M15 20h18v16a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z" fill="'+f+'"/><path d="M19 20c0-5 2-8 5-8s5 3 5 8" stroke="'+f+'" stroke-width="2.2" fill="none"/></svg>';
+  return '<svg viewBox="0 0 48 48"><circle cx="14" cy="16" r="5" fill="none" stroke="'+f+'" stroke-width="2.2"/><path d="M20 24h16v14a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" fill="'+f+'"/><path d="M24 24c0-4 2-6 4-6s4 2 4 6" stroke="'+f+'" stroke-width="2" fill="none"/></svg>';
+}
+
+function railOf(title,hint,items){
+  var wrap=el('div');
+  wrap.appendChild(el('div','section-label','<span class="t">'+esc(title)+'</span>'+(hint?'<span class="hint">'+esc(hint)+'</span>':'')));
+  var rail=el('div','rail');
+  items.forEach(function(it){ rail.appendChild(it); });
+  wrap.appendChild(rail);
+  return wrap;
+}
+function renderWardrobe(){
+  var host=$('wardrobe'); host.innerHTML='';
+  var L=S.look;
+  var outfits=Object.keys(OUTFITS).map(function(k){
+    return pickTile('outfit',k,OUTFITS[k].n,outfitIcon(k),L.outfit===k,function(){ L.outfit=k; afterLook('outfit'); });
+  });
+  var colors=Object.keys(COLORS).map(function(k){
+    return pickTile('color',k,COLORS[k].n,swatchIcon(COLORS[k]),L.color===k,function(){ L.color=k; afterLook('color'); });
+  });
+  var hairs=Object.keys(HAIRS).map(function(k){
+    return pickTile('hair',k,HAIRS[k].n,hairIcon(k),L.hair===k,function(){ L.hair=k; afterLook('hair'); });
+  });
+  var heads=Object.keys(HEADS).map(function(k){
+    return pickTile('head',k,HEADS[k].n,headIcon(k),L.head===k,function(){ L.head=k; afterLook('head'); });
+  });
+  var accs=['none','hoops','bag','both'].map(function(k){
+    var lbl={none:'بدون',hoops:'حلق',bag:'شنطة',both:'حلق وشنطة'}[k];
+    var sel=(k==='none')?(L.ear==='none'&&L.bag==='none'):((k==='hoops')?(L.ear==='hoops'&&L.bag==='none'):((k==='bag')?(L.ear==='none'&&L.bag==='bag'):(L.ear==='hoops'&&L.bag==='bag')));
+    return pickTile('acc',k,lbl,accIcon(k),sel,function(){
+      if(k==='none'){ L.ear='none'; L.bag='none'; }
+      else if(k==='hoops'){ L.ear='hoops'; L.bag='none'; }
+      else if(k==='bag'){ L.ear='none'; L.bag='bag'; }
+      else { L.ear='hoops'; L.bag='bag'; }
+      afterLook('acc');
+    });
+  });
+  host.appendChild(railOf('اللبس','اختاري قصة',outfits));
+  host.appendChild(railOf('اللون','',colors));
+  host.appendChild(railOf('الشعر','',hairs));
+  host.appendChild(railOf('على الراس','',heads));
+  host.appendChild(railOf('إكسسوار','',accs));
+}
+function lookTagText(){
+  var L=S.look;
+  var t=[OUTFITS[L.outfit].n+' '+COLORS[L.color].n, HAIRS[L.hair].n];
+  if(L.head!=='none') t.push(HEADS[L.head].n);
+  if(L.ear==='hoops'&&L.bag==='bag') t.push('حلق وشنطة');
+  else if(L.ear==='hoops') t.push('حلق');
+  else if(L.bag==='bag') t.push('شنطة');
+  return t;
+}
+function paintLook(){
+  $('dressAvatar').innerHTML=avatarSVG(S.look);
+  var tags=$('lookTags'); tags.innerHTML='';
+  lookTagText().forEach(function(t){ tags.appendChild(el('span','tag',esc(t))); });
+  $('dressSay').textContent=mirrorLine();
+  $('homeAvatar').innerHTML=avatarSVG(S.look);
+}
+function afterLook(what){
+  save(); paintLook(); renderWardrobe();
+}
+function goDress(){
+  show('dress'); paintLook(); renderWardrobe();
+}
+
+/* ---------- cooking data ---------- */
+var ING=[
+  {k:'tomato',n:'طماطم',c:'#d9645c',trait:'طماطم'},
+  {k:'cheese',n:'جبنة',c:'#ecc46a',trait:'جبنة'},
+  {k:'onion',n:'بصل',c:'#e7d3c2',trait:'بصل'},
+  {k:'pepper',n:'فلفل',c:'#c8443c',trait:'فلفل'},
+  {k:'potato',n:'بطاطس',c:'#d3a76a',trait:'بطاطس'},
+  {k:'egg',n:'بيض',c:'#f2e2c0',trait:'بيض'},
+  {k:'pasta',n:'مكرونة',c:'#e8c98f',trait:'مكرونة'},
+  {k:'lemon',n:'ليمون',c:'#e6d15a',trait:'ليمون'},
+  {k:'choc',n:'شوكولاتة',c:'#7a4a34',trait:'شوكولاتة'},
+  {k:'berry',n:'فراولة',c:'#cf4b5c',trait:'فراولة'}
+];
+var METHODS=[
+  {k:'stove',n:'على النار'},
+  {k:'oven',n:'في الفرن'},
+  {k:'sweet',n:'حلو'}
+];
+function ingIcon(k){
+  if(k==='tomato') return '<svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="14" fill="#d9645c"/><path d="M24 14c-1-4 2-6 5-6-1 3-1 5 1 6-3 0-5 1-6 3-1-2-3-3-6-3 2-1 4-3 6 0z" fill="#6d9b58"/></svg>';
+  if(k==='cheese') return '<svg viewBox="0 0 48 48"><path d="M6 32l16-16 20 6v12z" fill="#ecc46a"/><g fill="#d9ab4e"><circle cx="20" cy="32" r="2.6"/><circle cx="30" cy="30" r="2"/><circle cx="36" cy="35" r="1.8"/></g></svg>';
+  if(k==='onion') return '<svg viewBox="0 0 48 48"><ellipse cx="24" cy="27" rx="13" ry="14" fill="#e7d3c2"/><path d="M24 13c0-4 3-6 6-6-2 3-2 5-1 7" stroke="#8fae74" stroke-width="2" fill="none"/><g stroke="#cdb6a2" stroke-width="1.4" fill="none"><path d="M19 16c-3 6-3 16 0 22"/><path d="M29 16c3 6 3 16 0 22"/></g></svg>';
+  if(k==='pepper') return '<svg viewBox="0 0 48 48"><path d="M24 14c8 0 13 6 13 14 0 8-6 13-13 13s-13-5-13-13c0-8 5-14 13-14z" fill="#c8443c"/><path d="M24 14c0-4 2-6 5-6" stroke="#6d9b58" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  if(k==='potato') return '<svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="15" ry="11" transform="rotate(-14 24 26)" fill="#d3a76a"/><g fill="#b98d52"><circle cx="18" cy="24" r="1.6"/><circle cx="27" cy="22" r="1.4"/><circle cx="30" cy="29" r="1.6"/><circle cx="21" cy="30" r="1.3"/></g></svg>';
+  if(k==='egg') return '<svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="14" ry="12" fill="#fbf1de"/><circle cx="24" cy="26" r="6" fill="#e9b93f"/></svg>';
+  if(k==='pasta') return '<svg viewBox="0 0 48 48"><g fill="#e8c98f" stroke="#d6b071" stroke-width="1"><path d="M10 30c4-8 10-10 14-6s10 2 14-6c-2 10-8 14-14 10s-10 0-14 2z"/><path d="M10 22c4-8 10-10 14-6s10 2 14-6c-2 10-8 14-14 10s-10 0-14 2z"/></g></svg>';
+  if(k==='lemon') return '<svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="13" fill="#e6d15a"/><g stroke="#c9b23c" stroke-width="1.2"><path d="M24 13v24"/><path d="M12 25h24"/><path d="M16 17l16 16"/><path d="M32 17L16 33"/></g><circle cx="24" cy="25" r="4" fill="#f3e79b"/></svg>';
+  if(k==='choc') return '<svg viewBox="0 0 48 48"><rect x="11" y="12" width="26" height="26" rx="4" fill="#7a4a34"/><g stroke="#5e3626" stroke-width="1.6"><path d="M11 21h26"/><path d="M11 30h26"/><path d="M20 12v26"/><path d="M29 12v26"/></g></svg>';
+  return '<svg viewBox="0 0 48 48"><path d="M24 40c-9 0-14-6-14-13 0-6 4-11 9-11 2 0 3 1 5 1s3-1 5-1c5 0 9 5 9 11 0 7-5 13-14 13z" fill="#cf4b5c"/><path d="M17 15c2-4 4-5 7-5s5 1 7 5c-3-2-9-2-14 0z" fill="#6d9b58"/><g fill="#f7e0d6"><circle cx="20" cy="24" r="1.2"/><circle cx="28" cy="22" r="1.2"/><circle cx="24" cy="30" r="1.2"/><circle cx="31" cy="30" r="1.1"/></g></svg>';
+}
+function methodIcon(k,on){
+  var f=on?'#a4636f':'#d9c6c9';
+  if(k==='stove') return '<svg viewBox="0 0 48 48"><rect x="10" y="24" width="28" height="16" rx="5" fill="'+f+'"/><path d="M16 22c0-3 3-3 3-6M24 22c0-3 3-3 3-6M32 22c0-3 3-3 3-6" stroke="'+f+'" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></svg>';
+  if(k==='oven') return '<svg viewBox="0 0 48 48"><rect x="9" y="12" width="30" height="26" rx="5" fill="none" stroke="'+f+'" stroke-width="2.4"/><rect x="14" y="22" width="20" height="11" rx="3" fill="'+f+'" opacity=".5"/><circle cx="15" cy="17" r="1.8" fill="'+f+'"/><circle cx="21" cy="17" r="1.8" fill="'+f+'"/></svg>';
+  return '<svg viewBox="0 0 48 48"><path d="M14 30c0-4 4-6 4-10 0-4 4-8 6-8s6 4 6 8c0 4 4 6 4 10 0 5-4 8-10 8s-10-3-10-8z" fill="'+f+'"/><path d="M24 8v6" stroke="'+f+'" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="27" r="3" fill="#fff" opacity=".6"/></svg>';
+}
+
+var COOK={ings:[],method:null,cooking:false};
+var BASES={pasta:'مكرونة',potato:'طبق بطاطس',egg:'عجة',cheese:'طبق جبنة',tomato:'طاجن طماطم',pepper:'طبق فلفل',onion:'بصارة',lemon:'طبق ليمون',choc:'حلوى شوكولاتة',berry:'حلوى فراولة'};
+var BASE_ORDER=['pasta','potato','egg','cheese','tomato','pepper','onion','lemon','choc','berry'];
+function ingByKey(k){ for(var i=0;i<ING.length;i++) if(ING[i].k===k) return ING[i]; return null; }
+function dishName(ings,method){
+  var order=BASE_ORDER.slice();
+  if(method==='sweet') order=['choc','berry','lemon','pasta','potato','egg','cheese','tomato','pepper','onion'];
+  var sorted=ings.slice().sort(function(a,b){ return order.indexOf(a)-order.indexOf(b); });
+  var base=sorted[0];
+  var rest=sorted.slice(1);
+  var bn=BASES[base]||('طبق '+ingByKey(base).n);
+  if(method==='sweet'&&(base==='choc'||base==='berry'||base==='lemon')){
+    bn='حلوى '+ingByKey(base).n;
+  }
+  if(!rest.length) return bn;
+  if(rest.length===1) return bn+' بال'+ingByKey(rest[0]).n;
+  return bn+' بال'+ingByKey(rest[0]).n+' وال'+ingByKey(rest[1]).n;
+}
+var COMBO_LINES={
+  'cheese|pasta|tomato':'مكرونة بالجبنة والطماطم، ده طبق البيت بجد. لو حد شمّه من الباب كان هيخبط.',
+  'onion|pasta|tomato':'ريحة البصل والطماطم دي بتعمل مزاج. حد في العمارة هيسأل إيه الطبخة.',
+  'egg|onion|tomato':'عجة بالبصل والطماطم، البسيطة اللي محدش بيقاومها.',
+  'cheese|potato|pepper':'بطاطس بالجبنة والفلفل، فيها شقاوة صغيرة على السنين.',
+  'egg|potato|pepper':'بطاطس وبيض وفلفل، فطار مشاوي على مهل.',
+  'cheese|onion|potato':'بطاطس بالجبنة والبصل، دافي زي حضن.',
+  'berry|choc|lemon':'شوكولاتة وفراولة وليمون، حلوة وفيها لمسة حامية بتعمل توازن غريب وحلو.',
+  'cheese|lemon|pasta':'مكرونة بالجبنة والليمون، طعمها غريب في أول لقمة وبعدها مش هتسيبيها.'
+};
+var TRAIT_LINES={
+  sweet:['حلوة وحلوة زيادة، وأنا مش هعتذر.','فيها سكر زيادة شوية، ومحدش هيشتكي.'],
+  spicy:['فيها فلفل بيقرص شوية، بس بطريقة لطيفة.','الفلفل عمل شغله، الطبق بقى فيه حياة.'],
+  sour:['الليمون صحي شوية، بس بيدي نغمة حلوة.','فيها لمسة ليمون بتصحصح المزاج.'],
+  creamy:['الجبنة سيبتها تسيح على مهل، وده كان قرار صح.','طعم الجبنة ظاهر في كل لقمة.'],
+  comfort:['بسيطة ودافية، وده أحلى حاجة في الطبخ.','حاجة من البيت، مفيش فيها تفلسف.'],
+  veggie:['الخضار طالع طازة، وريحته بتفتح النفس.','طبق خضار بلونه الطبيعي، شكله بيضحك.']
+};
+var METHOD_LINES={
+  stove:'على النار خدت وقتها، والصبر ده طلع في الطعم.',
+  oven:'الفرن عمل شغله، ووشها بقى دهبي.',
+  sweet:'دي حلوة، وحلوة بجد، مش هقول حاجة تانية.'
+};
+function dishTraits(ings,method){
+  var t=[];
+  if(method==='sweet'||ings.indexOf('choc')>-1||ings.indexOf('berry')>-1) t.push('sweet');
+  if(ings.indexOf('pepper')>-1) t.push('spicy');
+  if(ings.indexOf('lemon')>-1) t.push('sour');
+  if(ings.indexOf('cheese')>-1) t.push('creamy');
+  if(ings.indexOf('tomato')>-1||ings.indexOf('onion')>-1||ings.indexOf('pepper')>-1) t.push('veggie');
+  t.push('comfort');
+  return t;
+}
+function dishLine(ings,method){
+  var key=ings.slice().sort().join('|');
+  if(COMBO_LINES[key]) return COMBO_LINES[key];
+  var traits=dishTraits(ings,method);
+  var pool=[];
+  traits.forEach(function(t){ if(TRAIT_LINES[t]) pool=pool.concat(TRAIT_LINES[t]); });
+  var h=hashStr(key+method);
+  var first=pool[h%pool.length];
+  var second=METHOD_LINES[method];
+  return first+' '+second;
+}
+function plateSVG(ings,method){
+  var cols=ings.map(function(k){ return (ingByKey(k)||{c:'#d9c6c9'}).c; });
+  var s='<svg viewBox="0 0 200 200" role="img" aria-label="طبق">';
+  s+='<ellipse cx="100" cy="168" rx="62" ry="9" fill="#c9a3a9" opacity=".25"/>';
+  s+='<circle cx="100" cy="104" r="74" fill="#fdf7f2"/><circle cx="100" cy="104" r="74" fill="none" stroke="#e7d3cd" stroke-width="2"/>';
+  s+='<circle cx="100" cy="104" r="66" fill="none" stroke="#f6e7e1" stroke-width="6"/>';
+  s+='<circle cx="100" cy="104" r="56" fill="#fff"/>';
+  s+='<ellipse cx="100" cy="108" rx="44" ry="30" fill="'+cols[0]+'" opacity=".9"/>';
+  s+='<ellipse cx="100" cy="104" rx="40" ry="26" fill="'+cols[0]+'"/>';
+  s+='<ellipse cx="84" cy="98" rx="24" ry="18" fill="'+cols[1]+'"/>';
+  s+='<ellipse cx="114" cy="116" rx="22" ry="15" fill="'+cols[2]+'"/>';
+  s+='<g opacity=".26" fill="#3d2c30"><circle cx="86" cy="114" r="1.7"/><circle cx="104" cy="90" r="1.4"/><circle cx="122" cy="108" r="1.5"/><circle cx="94" cy="100" r="1.3"/><circle cx="112" cy="124" r="1.4"/></g>';
+  s+='<ellipse cx="86" cy="92" rx="14" ry="7" fill="#fff" opacity=".18"/>';
+  s+='<g opacity=".9" fill="#fff"><ellipse cx="98" cy="112" rx="4" ry="1.6" transform="rotate(-12 98 112)"/><ellipse cx="112" cy="100" rx="3.4" ry="1.4" transform="rotate(18 112 100)"/></g>';
+  if(method==='sweet'){
+    s+='<path d="M62 96c14-12 30 8 44-4s26 2 34-4" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>';
+    s+='<circle cx="86" cy="88" r="3.4" fill="#fff" opacity=".9"/><circle cx="112" cy="112" r="2.6" fill="#fff" opacity=".9"/>';
+  }else{
+    s+='<g fill="#7fae6a"><ellipse cx="92" cy="80" rx="7" ry="3.4" transform="rotate(-18 92 80)"/><ellipse cx="110" cy="88" rx="6" ry="3" transform="rotate(14 110 88)"/></g>';
+    s+='<g fill="#fff" opacity=".55"><circle cx="80" cy="112" r="2"/><circle cx="120" cy="98" r="1.8"/><circle cx="100" cy="126" r="2.2"/></g>';
+  }
+  s+='<circle cx="100" cy="104" r="76" fill="none" stroke="#fff" stroke-width="6" opacity=".25"/>';
+  s+='</svg>';
+  return s;
+}
+function renderIngRail(){
+  var rail=$('ingRail'); rail.innerHTML='';
+  ING.forEach(function(ing){
+    var on=COOK.ings.indexOf(ing.k)>-1;
+    var b=pickTile('ing',ing.k,ing.n,ingIcon(ing.k),on,function(){
+      var i=COOK.ings.indexOf(ing.k);
+      if(i>-1){ COOK.ings.splice(i,1); }
+      else if(COOK.ings.length<3){ COOK.ings.push(ing.k); }
+      else { COOK.ings.shift(); COOK.ings.push(ing.k); }
+      renderIngRail(); paintCookBtn();
+    });
+    rail.appendChild(b);
+  });
+  var m=$('methodRail'); m.innerHTML='';
+  METHODS.forEach(function(mt){
+    var on=COOK.method===mt.k;
+    var b=pickTile('method',mt.k,mt.n,methodIcon(mt.k,on),on,function(){ COOK.method=mt.k; renderIngRail(); paintCookBtn(); });
+    m.appendChild(b);
+  });
+  var n=COOK.ings.length;
+  $('ingCount').textContent=n===3?'تم اختيار 3':('اختاري '+(3-n)+' كمان');
+}
+function paintCookBtn(){
+  var ok=COOK.ings.length===3&&COOK.method;
+  $('btnCook').disabled=!ok;
+  $('cookNote').textContent=ok?'تمام، يلا نطبخ.':'اختاري 3 مكونات وطريقة الطبخ، وبعدها الزرار هيشتغل.';
+}
+
+function cookNow(){
+  if(COOK.cooking) return;
+  if(COOK.ings.length!==3||!COOK.method) return;
+  COOK.cooking=true;
+  var ings=COOK.ings.slice(), method=COOK.method;
+  var name=dishName(ings,method), line=dishLine(ings,method);
+  $('cookPickCard').classList.add('hidden');
+  var rc=$('cookResultCard'); rc.classList.remove('hidden');
+  $('potWrap').classList.remove('hidden');
+  $('dishArea').innerHTML='<p class="note" style="margin:10px 0 4px">بيتسوى على مهل… مفيش استعجال</p>';
+  $('dishReact').innerHTML='';
+  rc.scrollIntoView({block:'center',behavior:'smooth'});
+  setTimeout(function(){
+    COOK.cooking=false;
+    $('potWrap').classList.add('hidden');
+    $('dishArea').innerHTML=plateSVG(ings,method)+'<div class="dish-name">'+esc(name)+'</div>'+
+      '<div class="lookcard" style="justify-content:center">'+ings.map(function(k){ return '<span class="tag">'+esc(ingByKey(k).n)+'</span>'; }).join('')+
+      '<span class="tag"><b>'+esc((METHODS.filter(function(m){return m.k===method;})[0]||{}).n||'')+'</b></span></div>';
+    $('dishReact').innerHTML=esc(line);
+    S.dish={ings:ings,method:method,name:name,line:line};
+    if(S.chapter<2) S.chapter=2;
+    save(); paintBar();
+  },1500);
+}
+function showCookResult(){
+  var d=S.dish;
+  if(!d) return false;
+  $('cookPickCard').classList.add('hidden');
+  $('cookResultCard').classList.remove('hidden');
+  $('potWrap').classList.add('hidden');
+  $('dishArea').innerHTML=plateSVG(d.ings,d.method)+'<div class="dish-name">'+esc(d.name)+'</div>'+
+    '<div class="lookcard" style="justify-content:center">'+d.ings.map(function(k){ return '<span class="tag">'+esc((ingByKey(k)||{n:k}).n)+'</span>'; }).join('')+
+    '<span class="tag"><b>'+esc((METHODS.filter(function(m){return m.k===d.method;})[0]||{}).n||'')+'</b></span></div>';
+  $('dishReact').innerHTML=esc(d.line);
+  return true;
+}
+function cookAgain(){
+  COOK.ings=[]; COOK.method=null; COOK.cooking=false;
+  $('cookResultCard').classList.add('hidden');
+  $('cookPickCard').classList.remove('hidden');
+  renderIngRail(); paintCookBtn();
+  $('cookPickCard').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function goCook(){
+  show('cook');
+  if(S.dish){ showCookResult(); } else { $('cookResultCard').classList.add('hidden'); $('cookPickCard').classList.remove('hidden'); renderIngRail(); paintCookBtn(); }
+}
+
+/* ---------- shop ---------- */
+var BIZ={
+  cafe:{n:'كافيه صغير',unit:'قهوة',orders:['قهوة سادة لو سمحتي','حاجة ساقعة وحلوة معاها','كابتشينو على مهل','شاي بالنعناع، وأنا قاعد شوية','حاجة دافية وكرواسون','قهوة باللبن وسكر خفيف']},
+  sweets:{n:'حلواني',unit:'طلب حلو',orders:['بوكس بتيستي هدية','حاجة حلوة للأطفال','كيكة صغيرة لعيد ميلاد','بسكويت بالشوكولاتة','حلويات مشكلة للضيوف','قطعة كيك لوحدي، النهاردة يومي']},
+  flowers:{n:'محل ورد',unit:'بوكيه',orders:['بوكيه ورد أحمر','ورد أبيض هادي','حاجة صغيرة للمكتب','ورد لعيادة قريبتي','بوكيه فرح مش بطال','ورد بلون غريب شوية']},
+  books:{n:'مكتبة',unit:'كتاب',orders:['رواية تخليني أنسى الدنيا','كتاب للأطفال','دفتر ورق حلو','كتاب طبخ سهل','حاجة تتحط على المكتب','رواية قصيرة لليلة']}
+};
+var CUST_NAMES=['هند','سارة','منى','أم يوسف','آدم','نهى','عم صابر','ليلى'];
+var CUST_LINES=[
+  'شكل المكان هنا مريح، هبقى أجي تاني.',
+  'ريحة حلوة أوي من بره، قلت لازم أدخل.',
+  'بصراحة جيت بالصدفة، ومبسوطة إني دخلت.',
+  'صاحبتي قالتلي عليكِ، وقالت حاجة تستاهل.',
+  'النهاردة يوم طويل، ومحتاجة حاجة تفرحني.',
+  'أنا مش من هنا، بس حسيت المكان ده لطيف.'
+];
+function bizIcon(k,on){
+  var f=on?'#a4636f':'#cfb6ba', f2=on?'#e8c3cb':'#e4d2d5';
+  if(k==='cafe') return '<svg viewBox="0 0 64 64"><path d="M14 26h28v14a12 12 0 0 1-12 12h-4A12 12 0 0 1 14 40z" fill="'+f+'"/><path d="M42 30h4a7 7 0 0 1 0 14h-4" fill="none" stroke="'+f+'" stroke-width="3"/><path d="M18 14c0 3 3 3 3 6M26 12c0 3 3 3 3 6M34 14c0 3 3 3 3 6" stroke="'+f+'" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/><rect x="10" y="52" width="40" height="4" rx="2" fill="'+f2+'"/></svg>';
+  if(k==='sweets') return '<svg viewBox="0 0 64 64"><path d="M18 28h28v14a14 14 0 0 1-28 0z" fill="'+f+'"/><path d="M18 28c0-6 6-10 14-10s14 4 14 10" fill="'+f2+'"/><circle cx="32" cy="17" r="4" fill="'+f+'"/><g fill="#fff" opacity=".55"><circle cx="26" cy="36" r="2"/><circle cx="38" cy="36" r="2"/><circle cx="32" cy="44" r="2"/></g></svg>';
+  if(k==='flowers') return '<svg viewBox="0 0 64 64"><path d="M32 34v20" stroke="#8a9a7b" stroke-width="3"/><path d="M32 44c-6 0-10-3-12-8 6-1 10 2 12 8z" fill="#8a9a7b"/><g fill="'+f+'"><circle cx="32" cy="18" r="6"/><circle cx="22" cy="24" r="6"/><circle cx="42" cy="24" r="6"/><circle cx="26" cy="33" r="6"/><circle cx="38" cy="33" r="6"/></g><circle cx="32" cy="26" r="4.6" fill="#e0a34d"/></svg>';
+  return '<svg viewBox="0 0 64 64"><path d="M12 16c6-3 12-3 20 2 8-5 14-5 20-2v30c-6-3-12-3-20 2-8-5-14-5-20-2z" fill="'+f+'"/><path d="M32 18v30" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><g stroke="'+f2+'" stroke-width="1.6" opacity=".8"><path d="M18 24h9M18 30h9M37 24h9M37 30h9"/></g></svg>';
+}
+function custAvatar(i){
+  var skins=['#ecc5a6','#dcae8c','#f1d3b8','#c99a76'];
+  var hairs=['#3b2b28','#5a3b2e','#2c2320','#6b4a3a'];
+  var s=skins[i%skins.length], h=hairs[(i*3)%hairs.length];
+  return '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#f3dfe3"/><path d="M8 22c0-8 5-13 12-13s12 5 12 13v4c0 2-1 3-3 3H11c-2 0-3-1-3-3z" fill="'+h+'"/><circle cx="20" cy="21" r="9" fill="'+s+'"/><g fill="#3d2c30"><circle cx="17" cy="21" r="1.4"/><circle cx="23" cy="21" r="1.4"/></g><path d="M18 25c1.4 1.6 2.6 1.6 4 0" stroke="#b4707c" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
+}
+function custCount(){
+  var p=S.shop.price;
+  if(p<=30) return 6;
+  if(p<=55) return 5;
+  if(p<=80) return 4;
+  return 3;
+}
+function priceLabel(p){
+  if(p<=25) return 'رخيص أوي كده، تعبي يستاهل أكتر';
+  if(p<=45) return 'سعر لطيف، الناس هتحبه';
+  if(p<=75) return 'سعر كويس، فيه قيمة';
+  if(p<=110) return 'غالي شوية، بس فيه ناس بتدفع';
+  return 'غالي بجد، هتجيبلك زباين أقل';
+}
+function renderBiz(){
+  var g=$('bizGrid'); g.innerHTML='';
+  Object.keys(BIZ).forEach(function(k){
+    var on=S.shop.biz===k;
+    var b=el('button','biz');
+    b.type='button';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.innerHTML=bizIcon(k,on)+'<span class="nm">'+esc(BIZ[k].n)+'</span>';
+    b.addEventListener('click',function(){
+      S.shop.biz=k;
+      var nm=$('shopName');
+      if(!nm.value.trim()||nm.dataset.auto==='1'){ nm.value=defaultShopName(); nm.dataset.auto='1'; S.shop.name=nm.value; }
+      save(); renderBiz();
+    });
+    g.appendChild(b);
+  });
+}
+function defaultShopName(){
+  var k=S.shop.biz;
+  if(k==='cafe') return 'قهوة '+S.name;
+  if(k==='sweets') return 'حلويات '+S.name;
+  if(k==='flowers') return 'ورد '+S.name;
+  return 'مكتبة '+S.name;
+}
+
+function openShop(){
+  S.shop.name=($('shopName').value||defaultShopName()).trim().slice(0,18)||defaultShopName();
+  S.shop.price=parseInt($('priceRange').value,10)||40;
+  S.served=0; S.till=0; S.tips=0; S.dayDone=false;
+  if(S.chapter<3) S.chapter=3;
+  save(); paintBar();
+  $('shopSetup').classList.add('hidden');
+  $('shopDay').classList.remove('hidden');
+  renderDay();
+  $('shopDay').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function shopScene(biz){
+  var ico=bizIcon(biz,true);
+  var s='<svg viewBox="0 0 260 132" role="img" aria-label="واجهة المشروع">';
+  s+='<rect x="0" y="124" width="260" height="4" rx="2" fill="#e6d2d2"/>';
+  s+='<rect x="18" y="42" width="224" height="82" rx="10" fill="#fdf3ef" stroke="#eed9d6" stroke-width="2"/>';
+  s+='<path d="M18 42h224l-10-20c-1-2-3-3-5-3H33c-2 0-4 1-5 3z" fill="#c07d89"/>';
+  s+='<g fill="#f6e2e6"><path d="M40 20h22v22H40z"/><path d="M84 20h22v22H84z"/><path d="M128 20h22v22h-22z"/><path d="M172 20h22v22h-22z"/><path d="M216 20h22v22h-22z"/></g>';
+  s+='<rect x="38" y="58" width="86" height="54" rx="8" fill="#fffdfb" stroke="#eed9d6" stroke-width="2"/>';
+  s+='<g transform="translate(53,60) scale(0.9)">'+ico.replace('<svg viewBox="0 0 64 64">','').replace('</svg>','')+'</g>';
+  s+='<rect x="150" y="70" width="60" height="42" rx="6" fill="#f3dfe3" stroke="#e6cdd2" stroke-width="2"/>';
+  s+='<circle cx="200" cy="92" r="3" fill="#c99a54"/>';
+  s+='<rect x="150" y="60" width="60" height="8" rx="4" fill="#e8c3cb"/>';
+  s+='<path d="M136 112V56" stroke="#e6cdd2" stroke-width="3"/>';
+  s+='</svg>';
+  return s;
+}
+function renderDay(){
+  var total=custCount();
+  $('shopDayName').textContent=S.shop.name;
+  $('shopDayPrice').textContent=S.shop.price+' جنيه';
+  $('shopDayEyebrow').textContent='أول يوم';
+  $('till').textContent=S.till;
+  $('shopIco').innerHTML=bizIcon(S.shop.biz,true);
+  $('shopScene').innerHTML=shopScene(S.shop.biz);
+  $('custCountLbl').textContent=S.served>=total?('كل الزباين خلصوا، '+total+' من '+total):('زبون '+(S.served+1)+' من '+total);
+  var dots=$('custDots'); dots.innerHTML='';
+  for(var i=0;i<total;i++){ var d=el('i'); if(i<S.served) d.className='on'; dots.appendChild(d); }
+  var area=$('custArea'), acts=$('custActions');
+  area.innerHTML=''; acts.innerHTML='';
+  if(S.served>=total){ finishDay(true); return; }
+  var idx=S.served;
+  var biz=BIZ[S.shop.biz]||BIZ.cafe;
+  var order=biz.orders[idx%biz.orders.length];
+  var nm=CUST_NAMES[(idx+2)%CUST_NAMES.length];
+  var wrap=el('div','cust');
+  wrap.innerHTML='<div class="av">'+custAvatar(idx)+'</div><div class="bubble"><span class="who">'+esc(nm)+'</span>'+esc(order)+'</div>';
+  area.appendChild(wrap);
+  var b1=el('button','btn','اتفضل/ي، دي طلبك');
+  b1.type='button';
+  b1.style.marginTop='14px';
+  b1.addEventListener('click',function(){ serve(idx,false); });
+  var b2=el('button','btn ghost','اتفضل/ي + حاجة صغيرة معاها');
+  b2.type='button';
+  b2.style.marginTop='10px';
+  b2.addEventListener('click',function(){ serve(idx,true); });
+  acts.appendChild(b1); acts.appendChild(b2);
+}
+function serve(idx,gift){
+  var tip=gift?10:0;
+  S.till+=S.shop.price+tip;
+  S.tips+=tip;
+  S.served=idx+1;
+  save();
+  $('till').textContent=S.till;
+  var area=$('custArea'), acts=$('custActions');
+  var totalN=custCount();
+  $('custCountLbl').textContent=S.served>=totalN?('كل الزباين خلصوا، '+totalN+' من '+totalN):('زبون '+(S.served+1)+' من '+totalN);
+  acts.innerHTML='';
+  var nm=CUST_NAMES[(idx+2)%CUST_NAMES.length];
+  var line=gift?'ربنا يكرمك، حاجة زي دي بتفرق.':'تسلم إيدك، هبقى أجي تاني.';
+  area.innerHTML='<div class="cust"><div class="av">'+custAvatar(idx)+'</div><div class="bubble"><span class="who">'+esc(nm)+'</span>'+esc(line)+'</div></div>';
+  var next=el('button','btn','التالي');
+  next.type='button';
+  next.style.marginTop='14px';
+  next.addEventListener('click',function(){ renderDay(); });
+  acts.appendChild(next);
+  var dots=$('custDots'); dots.innerHTML='';
+  var total=custCount();
+  for(var i=0;i<total;i++){ var d=el('i'); if(i<S.served) d.className='on'; dots.appendChild(d); }
+  if(S.served>=total){
+    next.textContent='خلص اليوم';
+    var fresh=next.cloneNode(true);
+    next.parentNode.replaceChild(fresh,next);
+    fresh.addEventListener('click',function(){ finishDay(true); });
+  }
+}
+function finishDay(explicit){
+  S.dayDone=true;
+  if(S.chapter<4) S.chapter=4;
+  save(); paintBar();
+  if(explicit){ showEnd(true); }
+}
+function renderEnd(){
+  var L=S.look;
+  var tags=lookTagText();
+  var dish=S.dish?S.dish.name:'—';
+  var total=custCount();
+  var rows=[];
+  rows.push('<div class="sum-row"><div class="avatar-mini">'+avatarSVG(L,{crop:'22 18 156 156'})+'</div><div><div class="v">'+esc(S.name)+'</div><div class="k" style="flex:none">'+esc(tags.join(' · '))+'</div></div></div>');
+  rows.push('<div class="sum-row"><div class="k">الطبخة</div><div class="v">'+esc(dish)+'</div></div>');
+  rows.push('<div class="sum-row"><div class="k">المشروع</div><div class="v">'+esc(S.shop.name||defaultShopName())+' <small>· '+esc((BIZ[S.shop.biz]||BIZ.cafe).n)+'</small></div></div>');
+  rows.push('<div class="sum-row"><div class="k">السعر</div><div class="v">'+S.shop.price+' جنيه</div></div>');
+  rows.push('<div class="sum-row"><div class="k">الزباين</div><div class="v">'+S.served+' من '+total+'</div></div>');
+  rows.push('<div class="sum-row"><div class="k">الدرج</div><div class="v">'+S.till+' جنيه'+(S.tips?' <small>· فيهم '+S.tips+' بقشيش</small>':'')+'</div></div>');
+  $('endCard').innerHTML=rows.join('');
+  var line;
+  if(S.served>=total&&total>=5) line='النهاردة المكان كان مليان ناس، وده لأن سعرك كان في مكانه. مش كل يوم هيكون زحمة، وده عادي.';
+  else if(S.served>=total) line='زباينك كانوا قليلين بس كل واحد فيهم مشي مبسوط. الجودة بتجيب اللي يستاهل.';
+  else line='اليوم لسه ما خلصش، بس اللي عملتيه النهاردة كفاية يفرح.';
+  $('endLine').innerHTML='<b>'+esc(S.name)+'</b>، يومك كان كامل: اتلبستي، طبختي '+esc(dish)+'، وفتحتي '+esc(S.shop.name||defaultShopName())+' وجبتي <b>'+S.till+' جنيه</b> في أول يوم.<br>'+esc(line);
+  $('endTitle').textContent='يوم جميل يا '+S.name;
+}
+function showEnd(celebrate){
+  show('end');
+  renderEnd();
+  if(celebrate) confetti();
+}
+function confetti(){
+  var host=$('confetti'); host.innerHTML='';
+  var cols=['#ad6674','#e8c3cb','#c99a54','#8a9a7b','#8fb3c9','#f3e3d6'];
+  for(var i=0;i<44;i++){
+    var p=el('i');
+    p.style.left=(Math.random()*100)+'%';
+    p.style.background=cols[i%cols.length];
+    p.style.animationDuration=(2.4+Math.random()*1.8)+'s';
+    p.style.animationDelay=(Math.random()*0.7)+'s';
+    p.style.transform='rotate('+(Math.random()*360)+'deg)';
+    host.appendChild(p);
+  }
+  setTimeout(function(){ host.innerHTML=''; },4200);
+}
+
+/* ---------- home ---------- */
+function lookChanged(){
+  for(var k in DEFAULT.look){ if(S.look[k]!==DEFAULT.look[k]) return true; }
+  return false;
+}
+function hasProgress(){ return S.chapter>1||!!S.dish||S.dayDone||lookChanged(); }
+function chapterLabel(){
+  if(S.dayDone||S.chapter>=4) return 'آخر اليوم';
+  if(S.chapter>=3) return 'الفصل التالت، المشروع';
+  if(S.chapter>=2) return 'الفصل التاني، المطبخ';
+  return 'التلبيس';
+}
+function paintHome(){
+  $('homeName').textContent=S.name;
+  $('nameInput').value=S.name;
+  $('homeAvatar').innerHTML=avatarSVG(S.look);
+  var p=hasProgress();
+  $('btnResume').classList.toggle('hidden',!p);
+  $('btnResume').textContent='نكمل من '+chapterLabel();
+  $('btnStart').textContent=p?'أبدأ من الأول':'يلا نبدأ';
+  $('homeNote').textContent=p?'كل حاجة بتتحفظ لوحدها. تكملي من حيث وقفتي أو تبدأي من الأول.':'كل حاجة بتتحفظ لوحدها، تقفلي وتيجي تاني في أي وقت.';
+  if(!p) $('homeSay').textContent='ابدأي باللبس، وبعدها نروح المطبخ.';
+  else if(S.dayDone) $('homeSay').textContent='يومك خلص، وتقدري تعيدي الحكاية من الأول في أي وقت.';
+  else if(S.chapter>=3) $('homeSay').textContent='مشروعك مستنيك، والناس بره بتستنى.';
+  else if(S.chapter>=2) $('homeSay').textContent='المطبخ مستنيك، والمكونات جاهزة.';
+  else $('homeSay').textContent='المراية مستنياكي.';
+}
+function goHome(){ show('home'); paintHome(); }
+function goShop(){
+  show('shop');
+  if(S.dayDone){ showEnd(false); return; }
+  if(S.served>0){ $('shopSetup').classList.add('hidden'); $('shopDay').classList.remove('hidden'); renderDay(); }
+  else {
+    $('shopSetup').classList.remove('hidden');
+    $('shopDay').classList.add('hidden');
+    $('shopName').value=S.shop.name||defaultShopName();
+    $('priceRange').value=S.shop.price;
+    $('priceVal').textContent=S.shop.price+' جنيه';
+    $('priceHint').textContent=priceLabel(S.shop.price);
+    renderBiz();
+  }
+}
+function resetAll(){
+  var nm=S.name;
+  S=clone(DEFAULT);
+  S.name=nm;
+  save();
+  COOK.ings=[]; COOK.method=null; COOK.cooking=false;
+  paintHome(); paintLook(); renderWardrobe(); paintBar();
+  $('cookResultCard').classList.add('hidden');
+  $('cookPickCard').classList.remove('hidden');
+  $('shopSetup').classList.remove('hidden');
+  $('shopDay').classList.add('hidden');
+  $('shopName').value='';
+  $('shopName').dataset.auto='1';
+  $('priceRange').value=40;
+  $('priceVal').textContent='40 جنيه';
+  $('priceHint').textContent=priceLabel(40);
+  $('till').textContent='0';
+  goDress();
+}
+
+/* ---------- modal ---------- */
+var modalYes=null;
+function askModal(title,text,yesLabel,fn){
+  $('modalTitle').textContent=title;
+  $('modalText').textContent=text;
+  $('modalYes').textContent=yesLabel||'أيوه';
+  modalYes=fn;
+  $('modal').classList.add('on');
+}
+function closeModal(){ $('modal').classList.remove('on'); modalYes=null; }
+
+/* ---------- wiring ---------- */
+$('nameInput').addEventListener('input',function(){
+  var v=this.value.trim();
+  S.name=v?v.slice(0,14):'ملك';
+  $('homeName').textContent=S.name;
+  save();
+});
+$('nameInput').addEventListener('blur',function(){
+  if(!this.value.trim()){ this.value=S.name; }
+});
+$('btnStart').addEventListener('click',function(){
+  if(hasProgress()){
+    askModal('نبدأ من الأول؟','هيتمسح اللي عملتيه النهاردة، ونرجع للتلبيس من جديد. اسمك هيفضل زي ما هو.','أيوه، من الأول',function(){ closeModal(); resetAll(); });
+  } else { goDress(); }
+});
+$('btnResume').addEventListener('click',function(){
+  if(S.dayDone){ showEnd(false); }
+  else if(S.chapter>=3){ goShop(); }
+  else if(S.chapter>=2){ goCook(); }
+  else { goDress(); }
+});
+$('btnDressDone').addEventListener('click',function(){
+  if(S.chapter<2) S.chapter=2;
+  save(); paintBar(); goCook();
+});
+$('btnCook').addEventListener('click',cookNow);
+$('btnCookAgain').addEventListener('click',cookAgain);
+$('btnCookDone').addEventListener('click',function(){
+  if(!S.dish){ $('cookPickCard').classList.remove('hidden'); $('cookResultCard').classList.add('hidden'); return; }
+  if(S.chapter<3) S.chapter=3;
+  save(); paintBar(); goShop();
+});
+$('btnOpenShop').addEventListener('click',openShop);
+$('btnPlayAgain').addEventListener('click',function(){
+  askModal('نلعب من الأول؟','هنرجع للتلبيس، وكل حاجة تبدأ من جديد. اسمك هيفضل زي ما هو.','أيوه، نلعب',function(){ closeModal(); resetAll(); });
+});
+$('btnHome').addEventListener('click',goHome);
+$('btnBarHome').addEventListener('click',goHome);
+$('modalNo').addEventListener('click',closeModal);
+$('modalYes').addEventListener('click',function(){ if(modalYes) modalYes(); else closeModal(); });
+$('modal').addEventListener('click',function(e){ if(e.target===$('modal')) closeModal(); });
+$('priceRange').addEventListener('input',function(){
+  var p=parseInt(this.value,10)||40;
+  $('priceVal').textContent=p+' جنيه';
+  $('priceHint').textContent=priceLabel(p);
+});
+$('shopName').addEventListener('input',function(){ this.dataset.auto='0'; });
+var chips=document.querySelectorAll('.chip');
+for(var ci=0;ci<chips.length;ci++){
+  (function(b){
+    b.addEventListener('click',function(){
+      if(b.disabled) return;
+      var go=b.getAttribute('data-go');
+      if(go==='dress') goDress();
+      else if(go==='cook') goCook();
+      else if(go==='shop') goShop();
+    });
+  })(chips[ci]);
+}
+
+/* ---------- init ---------- */
+paintHome(); paintLook(); renderWardrobe(); paintBar();
+$('shopName').dataset.auto='1';
+if(S.shop.name) { $('shopName').value=S.shop.name; $('shopName').dataset.auto='0'; }
+$('priceRange').value=S.shop.price;
+$('priceVal').textContent=S.shop.price+' جنيه';
+$('priceHint').textContent=priceLabel(S.shop.price);
+renderBiz();
+show('home');
+
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+})();
+</script>
+</body>
+</html>
